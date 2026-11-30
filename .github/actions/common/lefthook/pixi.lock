@@ -48,7 +48,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libgcc-16.2.0-ha9f2e26_7.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_7.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libstdcxx-16.2.0-h934c35e_7.conda
-      - conda: https://prefix.dev/glatzel/noarch/csharpier-1.4.1-h4616a5c_0.conda
+      - conda: https://prefix.dev/glatzel/noarch/csharpier-1.4.2-h4616a5c_0.conda
   lefthook:
     channels:
     - url: https://prefix.dev/glatzel/
@@ -1381,11 +1381,11 @@ packages:
   run_exports: {}
   size: 5993892
   timestamp: 1794873917192
-- conda: https://prefix.dev/glatzel/noarch/csharpier-1.4.1-h4616a5c_0.conda
-  sha256: 7726ff7b4404fe79e5d926ee1497d747dcefee0e5a091df721c1799592e8d2ae
-  md5: 7275ba518bcedd967c36764d2436ea8b
+- conda: https://prefix.dev/glatzel/noarch/csharpier-1.4.2-h4616a5c_0.conda
+  sha256: d708274e2c6ed9071a0e067e7fda27b7f50315ee9ac8afebc53d2bd400403f1a
+  md5: 383c6b0455752cf1629d4ba235942de1
   depends:
   - dotnet
   run_exports: {}
-  size: 4804786
-  timestamp: 1795303949553
+  size: 4806926
+  timestamp: 1795834208831

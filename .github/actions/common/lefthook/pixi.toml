@@ -30,7 +30,7 @@ clang-format = "==23.1.6"
 
 [feature.dotnet.dependencies]
 dotnet = "==11.0.100"
-csharpier = "==1.4.1"
+csharpier = "==1.4.2"
 
 [environments]
 lefthook = ["lefthook"]
