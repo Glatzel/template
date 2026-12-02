@@ -85,7 +85,6 @@ inputs:
       -D clippy::nonminimal_bool
       -D clippy::nonstandard_macro_braces
       -D clippy::option_as_ref_cloned
-      -D clippy::option_if_let_else
       -D clippy::option_option
       -D clippy::or_fun_call
       -D clippy::pathbuf_init_then_push
