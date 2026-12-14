@@ -95,7 +95,7 @@ group:
         dest: ./renovate.jsonc
 
       - source: ./dotnet/
-        dest: ./src
+        dest: ./
 
       - source: ./.github/workflows/ci-lefthook.yml
         dest: ./.github/workflows/ci-lefthook.yml
