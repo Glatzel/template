@@ -16,8 +16,6 @@ inputs:
       -A clippy::too_many_arguments
       -D warnings
 
-# -D clippy::unwrap_used
-
 runs:
   using: composite
   steps:
