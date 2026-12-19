@@ -8,85 +8,177 @@ inputs:
 runs:
   using: composite
   steps:
+    - id: trigger
+      name: Validate trigger
+      env:
+        EVENT_NAME: ${{ github.event_name }}
+        IS_PR: ${{ github.event.issue.pull_request != null }}
+        USER_TYPE: ${{ github.event.comment.user.type }}
+        AUTHOR_ASSOC: ${{ github.event.comment.author_association }}
+        COMMENT_BODY: ${{ github.event.comment.body }}
+      run: |
+        if [[ "${EVENT_NAME}" == "issue_comment" ]]; then
+          echo "is_comment=true" >> "$GITHUB_OUTPUT"
+          if [[ "${IS_PR}" != "true" ]]; then
+            echo "Not a pull request comment; skipping."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          elif [[ "${USER_TYPE}" == "Bot" ]]; then
+            echo "Ignoring bot comment."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          elif [[ "${AUTHOR_ASSOC}" != "OWNER" && "${AUTHOR_ASSOC}" != "MEMBER" && "${AUTHOR_ASSOC}" != "COLLABORATOR" ]]; then
+            echo "Comment author (${AUTHOR_ASSOC}) is not authorized to run lefthook."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          elif [[ "${COMMENT_BODY}" != *lefthook* ]]; then
+            echo "Comment does not mention lefthook; skipping."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+        else
+          echo "is_comment=false" >> "$GITHUB_OUTPUT"
+          echo "run=true" >> "$GITHUB_OUTPUT"
+        fi
+      shell: bash
+
     - id: get-branch
-      if: github.event_name == 'issue_comment' && github.event.issue.pull_request != null
-      run: echo "branch=$(gh pr view "${{ github.event.issue.number }}" --repo "${{ github.repository }}" --json headRefName --jq '.headRefName')" >> "$GITHUB_OUTPUT"
+      name: Resolve PR head branch
+      if: steps.trigger.outputs.run == 'true' && steps.trigger.outputs.is_comment == 'true'
       env:
         GH_TOKEN: ${{ inputs.token }}
+        PR_NUMBER: ${{ github.event.issue.number }}
+        REPO: ${{ github.repository }}
+      run: |
+        pr_info="$(gh pr view "${PR_NUMBER}" --repo "${REPO}" --json headRefName,isCrossRepository --jq '[.headRefName, (.isCrossRepository | tostring)] | .[]')"
+        branch="$(printf '%s\n' "${pr_info}" | sed -n '1p')"
+        is_fork="$(printf '%s\n' "${pr_info}" | sed -n '2p')"
+        if [[ -z "${branch}" ]]; then
+          echo "Failed to resolve PR head branch." >&2
+          exit 1
+        fi
+        echo "branch=${branch}" >> "$GITHUB_OUTPUT"
+        echo "is_fork=${is_fork}" >> "$GITHUB_OUTPUT"
       shell: bash
 
     - name: Checkout PR branch
+      if: steps.trigger.outputs.run == 'true'
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
-        ref: ${{ (github.event_name == 'issue_comment' && github.event.issue.pull_request != null) && steps.get-branch.outputs.branch || github.head_ref }}
+        ref: ${{ steps.get-branch.outputs.is_fork == 'true' && format('refs/pull/{0}/head', github.event.issue.number) || steps.get-branch.outputs.branch || github.head_ref }}
 
-    - name: comment if triggered by comment
-      if: github.event_name == 'issue_comment' && github.event.issue.pull_request != null
-      run: |
-        url=$(gh pr comment "${{ github.event.issue.number }}" --body "Lefthook is running 🚀")
-        echo "comment_url=${url}" >> "$GITHUB_OUTPUT"
+    - id: comment
+      name: Comment if triggered by comment
+      if: steps.trigger.outputs.run == 'true' && steps.trigger.outputs.is_comment == 'true'
       env:
         GH_TOKEN: ${{ inputs.token }}
+        PR_NUMBER: ${{ github.event.issue.number }}
+        REPO: ${{ github.repository }}
+      run: |
+        url="$(gh pr comment "${PR_NUMBER}" --repo "${REPO}" --body "Lefthook is running 🚀")"
+        comment_id=""
+        if [[ "${url}" == *"#issuecomment-"* ]]; then
+          comment_id="${url##*#issuecomment-}"
+        fi
+        echo "comment_url=${url}" >> "$GITHUB_OUTPUT"
+        echo "comment_id=${comment_id}" >> "$GITHUB_OUTPUT"
       shell: bash
 
     - name: Set up pixi
+      if: steps.trigger.outputs.run == 'true'
       uses: prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e # v0.11.3
       with:
         run-install: false
 
-    - run: |
-        mkdir lefthook
-        cp $GITHUB_ACTION_PATH/lefthook.yaml ./lefthook.yaml
-        cp $GITHUB_ACTION_PATH/pixi.toml ./lefthook/pixi.toml
-        cp $GITHUB_ACTION_PATH/pixi.lock ./lefthook/pixi.lock
+    - name: Copy lefthook config
+      if: steps.trigger.outputs.run == 'true'
+      run: |
+        mkdir -p ./lefthook
+        cp "${GITHUB_ACTION_PATH}/lefthook.yaml" ./lefthook.yaml
+        cp "${GITHUB_ACTION_PATH}/pixi.toml" ./lefthook/pixi.toml
+        cp "${GITHUB_ACTION_PATH}/pixi.lock" ./lefthook/pixi.lock
       shell: bash
 
-    - name: lefthook
+    - id: lefthook
+      name: Run lefthook
+      if: steps.trigger.outputs.run == 'true'
       run: pixi run --manifest-path ./lefthook/pixi.toml lefthook-run
       shell: bash
 
-    - if: ${{!cancelled()}}
+    - name: Cleanup lefthook config
+      if: ${{ always() && steps.trigger.outputs.run == 'true' }}
       run: |
-        if ! git diff --quiet HEAD; then
-          echo "❌ Lefthook modified files. Please run lefthook locally and commit the fixes."
+        rm -f ./lefthook.yaml
+        rm -rf ./lefthook
+      shell: bash
+
+    - name: Check for modified files
+      if: ${{ !cancelled() && steps.trigger.outputs.run == 'true' && steps.lefthook.outcome != 'skipped' }}
+      env:
+        IS_COMMENT: ${{ steps.trigger.outputs.is_comment }}
+      run: |
+        if ! git diff --quiet HEAD || [[ -n "$(git ls-files --others --exclude-standard)" ]]; then
           git status --short
           git --no-pager diff
-          exit 1
+          if [[ "${IS_COMMENT}" != "true" ]]; then
+            echo "❌ Lefthook modified files. Please run lefthook locally and commit the fixes."
+            exit 1
+          fi
         fi
       shell: bash
 
     - name: Auto commit fixes
-      if: ${{ github.event_name == 'issue_comment' && github.event.issue.pull_request != null && contains(github.event.comment.body, 'lefthook') && !cancelled() }}
-      run: |
-        rm ./lefthook.yaml
-        rm -rf ./lefthook
-
-        git config --global user.name "github-actions[bot]"
-        git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-        git add -A
-        COMMENT_BODY=""
-
-        if ! git diff --cached --quiet; then
-          if git commit -m "apply lefthook fixes"; then
-            if git push; then
-              COMMENT_BODY="**Lefthook finished**
-        ✅ Fixes applied and pushed successfully."
-            else
-              COMMENT_BODY="**Lefthook finished**
-        ⚠️ Fixes committed locally, but **push failed**."
-            fi
-          else
-            COMMENT_BODY="**Lefthook finished**
-        ❌ Failed to commit fixes."
-          fi
-        else
-          COMMENT_BODY="**Lefthook finished**
-        ✅️ No changes were required."
-        fi
-
-        # Always attempt to comment
-        gh pr comment "${{ github.event.issue.number }}" --edit-last --body "${COMMENT_BODY}" || echo "Failed to comment on PR"
+      if: ${{ !cancelled() && steps.trigger.outputs.run == 'true' && steps.trigger.outputs.is_comment == 'true' }}
       env:
         GH_TOKEN: ${{ inputs.token }}
+        PR_NUMBER: ${{ github.event.issue.number }}
+        REPO: ${{ github.repository }}
+        COMMENT_ID: ${{ steps.comment.outputs.comment_id }}
+        IS_FORK: ${{ steps.get-branch.outputs.is_fork }}
+        LEFTHOOK_OUTCOME: ${{ steps.lefthook.outcome }}
+      run: |
+        exit_code=0
+
+        if [[ "${LEFTHOOK_OUTCOME}" == "skipped" ]]; then
+          COMMENT_BODY=$'**Lefthook finished**\n❌ Lefthook did not run due to an earlier step failure. See workflow logs.'
+          exit_code=1
+        else
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+
+          if ! git diff --cached --quiet; then
+            if [[ "${IS_FORK}" == "true" ]]; then
+              COMMENT_BODY=$'**Lefthook finished**\n⚠️ Fixes were generated, but cannot push to a fork PR automatically.'
+              exit_code=1
+            elif git commit -m "apply lefthook fixes"; then
+              if git push; then
+                if [[ "${LEFTHOOK_OUTCOME}" == "success" ]]; then
+                  COMMENT_BODY=$'**Lefthook finished**\n✅ Fixes applied and pushed successfully.'
+                else
+                  COMMENT_BODY=$'**Lefthook finished**\n⚠️ Auto-fixes applied and pushed, but some checks still failed. See workflow logs.'
+                  exit_code=1
+                fi
+              else
+                COMMENT_BODY=$'**Lefthook finished**\n⚠️ Fixes committed locally, but **push failed**.'
+                exit_code=1
+              fi
+            else
+              COMMENT_BODY=$'**Lefthook finished**\n❌ Failed to commit fixes.'
+              exit_code=1
+            fi
+          elif [[ "${LEFTHOOK_OUTCOME}" == "success" ]]; then
+            COMMENT_BODY=$'**Lefthook finished**\n✅ No changes were required.'
+          else
+            COMMENT_BODY=$'**Lefthook finished**\n❌ Lefthook failed (no auto-fixable changes). See workflow logs.'
+            exit_code=1
+          fi
+        fi
+
+        if [[ -n "${COMMENT_ID}" ]]; then
+          gh api --method PATCH "repos/${REPO}/issues/comments/${COMMENT_ID}" -f body="${COMMENT_BODY}" || echo "Failed to update PR comment"
+        else
+          gh pr comment "${PR_NUMBER}" --repo "${REPO}" --edit-last --body "${COMMENT_BODY}" || echo "Failed to update PR comment"
+        fi
+
+        exit "${exit_code}"
       shell: bash
