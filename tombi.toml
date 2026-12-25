@@ -5,3 +5,4 @@ exclude = ["**/external/**/*.toml"]
 
 [format.rules]
 trailing-comment-alignment = true
+
