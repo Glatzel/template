@@ -40,15 +40,15 @@ environments:
     packages:
       linux-64:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/dotnet-11.0.100-ha770c72_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/dotnet-aspnetcore-11.0.0-ha770c72_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/dotnet-runtime-11.0.0-h4e4d5bb_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/dotnet-sdk-11.0.100-h4e4d5bb_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/dotnet-11.0.101-ha770c72_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/dotnet-aspnetcore-11.0.1-ha770c72_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/dotnet-runtime-11.0.1-h4e4d5bb_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/dotnet-sdk-11.0.101-h4e4d5bb_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/icu-79.1-py314hb486520_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libgcc-16.2.0-ha9f2e26_7.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_7.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libstdcxx-16.2.0-h934c35e_7.conda
-      - conda: https://prefix.dev/glatzel/noarch/csharpier-1.4.2-h4616a5c_0.conda
+      - conda: https://prefix.dev/glatzel/noarch/csharpier-1.4.3-h4616a5c_0.conda
   lefthook:
     channels:
     - url: https://prefix.dev/glatzel/
@@ -93,6 +93,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/readline-8.3-hd6e31c0_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/ruamel.yaml.clib-0.2.15-py313hd42f317_5.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/tk-8.6.13-noxft_h1df4ec4_4.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/tombi-1.12.6-hf19af3b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/typos-1.53.0-hf19af3b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/zstd-1.6.0-h5c3369b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.10.23-hbd8a1cb_0.conda
@@ -102,7 +103,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/ruamel.yaml-0.19.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tomli-2.5.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
-      - conda: https://prefix.dev/glatzel/linux-64/tombi-1.12.0-ha709c6e_0.conda
   python:
     channels:
     - url: https://prefix.dev/glatzel/
@@ -311,54 +311,50 @@ packages:
   run_exports: {}
   size: 33616
   timestamp: 1796260102067
-- conda: https://conda.anaconda.org/conda-forge/linux-64/dotnet-11.0.100-ha770c72_1.conda
-  sha256: 2f215949d860da947a8f681167665522434d43d616db45dba2dcd0472f9c26b8
-  md5: 4d65871b6028182ee2f6cef753592a4b
+- conda: https://conda.anaconda.org/conda-forge/linux-64/dotnet-11.0.101-ha770c72_0.conda
+  sha256: e565b02c8bbd6c6e05256f081f7d361669e6cd35577f4c3577581a1131170013
+  md5: 911f3a47c6a76f77ab793fe1e7f7937a
   depends:
-  - dotnet-aspnetcore 11.0.0.*
-  - dotnet-runtime 11.0.0.*
-  - dotnet-sdk 11.0.100.*
+  - dotnet-aspnetcore 11.0.1.*
+  - dotnet-runtime 11.0.1.*
+  - dotnet-sdk 11.0.101.*
   license: MIT
-  license_family: MIT
   run_exports: {}
-  size: 16363
-  timestamp: 1794852687808
-- conda: https://conda.anaconda.org/conda-forge/linux-64/dotnet-aspnetcore-11.0.0-ha770c72_1.conda
-  sha256: 2eae641e6591a5a6a4a8bd04e55d70d49605e1f0329f4cf868e57cbf7cae93d4
-  md5: 88d2d86d4576107c2a2f0b341c73bb51
+  size: 16341
+  timestamp: 1798062140383
+- conda: https://conda.anaconda.org/conda-forge/linux-64/dotnet-aspnetcore-11.0.1-ha770c72_0.conda
+  sha256: ceec500c27c445931265b48337e5d5560066388d968928a0e9048629a23823cf
+  md5: dead4b62c640d62ed5e4c65ee3aeec9d
   depends:
-  - dotnet-runtime 11.0.0.*
+  - dotnet-runtime 11.0.1.*
   license: MIT
-  license_family: MIT
   run_exports: {}
-  size: 9350753
-  timestamp: 1794852445773
-- conda: https://conda.anaconda.org/conda-forge/linux-64/dotnet-runtime-11.0.0-h4e4d5bb_1.conda
-  sha256: 4bdf702901a87d2b798c5d5c798ad0857a34bbf11b95cffd8315eb7d38df8747
-  md5: e736948113285bfa9522cb3c9293d49d
+  size: 9370460
+  timestamp: 1798062018017
+- conda: https://conda.anaconda.org/conda-forge/linux-64/dotnet-runtime-11.0.1-h4e4d5bb_0.conda
+  sha256: 77853544df433adb17f28fd51d20efebf6e6ed0203a5bc0f13c732b1ef433d1c
+  md5: 615468eca9903328881be4165cf2014d
   depends:
   - __glibc >=2.28,<3.0.a0
   - icu
   - libgcc >=15
   - libstdcxx >=15
   license: MIT
-  license_family: MIT
   run_exports: {}
-  size: 29900671
-  timestamp: 1794852412360
-- conda: https://conda.anaconda.org/conda-forge/linux-64/dotnet-sdk-11.0.100-h4e4d5bb_1.conda
-  sha256: 3d0a9d6ed582fa1a0fc5416083ae21c865368bdabff4744a2fdc92191093a1fc
-  md5: 112bc0665df8b71e8835eeed80fadd65
+  size: 29945562
+  timestamp: 1798061999621
+- conda: https://conda.anaconda.org/conda-forge/linux-64/dotnet-sdk-11.0.101-h4e4d5bb_0.conda
+  sha256: 48672833c35fa61e9dc308013833696376eb586afd496651845fb336826b4a7c
+  md5: 1000fbc8595533316d6bce874606f76b
   depends:
   - __glibc >=2.28,<3.0.a0
-  - dotnet-runtime 11.0.0.*
+  - dotnet-runtime 11.0.1.*
   - libgcc >=15
   - libstdcxx >=15
   license: MIT
-  license_family: MIT
   run_exports: {}
-  size: 166472412
-  timestamp: 1794852468698
+  size: 162751713
+  timestamp: 1798062030454
 - conda: https://conda.anaconda.org/conda-forge/linux-64/icu-78.3-py310h44b86e0_2.conda
   sha256: 9f07834f0c546ab14d885ce0366285f61f44e326c0edd1fc63b8294e113ae432
   md5: 72a381cbad04f24b1c2a43ef707f45b4
@@ -922,6 +918,18 @@ packages:
     - tk >=8.6.13,<8.7.0a0
   size: 3566806
   timestamp: 1787272857910
+- conda: https://conda.anaconda.org/conda-forge/linux-64/tombi-1.12.6-hf19af3b_0.conda
+  sha256: 8b6c811ae0cc0c756916de1a6b051a4168c16d1cdc06819e86f70c543f8c9e00
+  md5: ad1d27abf0c0e8669b255f8e6ee7d424
+  depends:
+  - __glibc >=2.17,<3.0.a0
+  - libgcc >=15
+  constrains:
+  - __glibc >=2.17
+  license: MIT
+  run_exports: {}
+  size: 7750535
+  timestamp: 1798162405701
 - conda: https://conda.anaconda.org/conda-forge/linux-64/typos-1.53.0-hf19af3b_0.conda
   sha256: e3c32ae4bd187c31445c83a5eb17208b5fa2a024a90c9774d4702b582bc42d6a
   md5: 3a20c66fa38c9f5dcfc0067402f77b04
@@ -1380,21 +1388,11 @@ packages:
   run_exports: {}
   size: 1221233
   timestamp: 1794545735418
-- conda: https://prefix.dev/glatzel/linux-64/tombi-1.12.0-ha709c6e_0.conda
-  sha256: 7f073fc18f3454ca995c7f49e56d11350ae303d26f5c25dcae444e0cfa28a6d4
-  md5: 41c5de704dfc0cf70bb87b426c13c795
-  depends:
-  - __glibc >=2.28,<3.0.a0
-  constrains:
-  - __glibc >=2.17
-  run_exports: {}
-  size: 6084184
-  timestamp: 1796840920824
-- conda: https://prefix.dev/glatzel/noarch/csharpier-1.4.2-h4616a5c_0.conda
-  sha256: d708274e2c6ed9071a0e067e7fda27b7f50315ee9ac8afebc53d2bd400403f1a
-  md5: 383c6b0455752cf1629d4ba235942de1
+- conda: https://prefix.dev/glatzel/noarch/csharpier-1.4.3-h4616a5c_0.conda
+  sha256: 192ff7f8d1bd98e8d72483ac8c66f8b938eed917b3fa7b59535151dfa9bbca31
+  md5: 43a61d9afe6bf018d4c75442b00f78a5
   depends:
   - dotnet
   run_exports: {}
-  size: 4806926
-  timestamp: 1795834208831
+  size: 4807583
+  timestamp: 1797873330341
