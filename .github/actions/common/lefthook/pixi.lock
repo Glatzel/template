@@ -166,9 +166,9 @@ environments:
     packages:
       linux-64:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/cargo-shear-1.14.1-hf19af3b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libgcc-16.2.0-ha9f2e26_10.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_10.conda
-      - conda: https://prefix.dev/glatzel/linux-64/cargo-shear-1.14.1-hf804674_0.conda
 packages:
 - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
   build_number: 20
@@ -224,6 +224,19 @@ packages:
     - c-ares >=1.34.9,<2.0a0
   size: 233759
   timestamp: 1792507024648
+- conda: https://conda.anaconda.org/conda-forge/linux-64/cargo-shear-1.14.1-hf19af3b_0.conda
+  sha256: 0ec09ead400f747d9f37a1ba0a53297b80877fd8e652f20d3b02cc76b0e892c2
+  md5: 52155aedc6934ebabb663170c5ebe0ec
+  depends:
+  - libgcc >=15
+  - __glibc >=2.17,<3.0.a0
+  constrains:
+  - __glibc >=2.17
+  license: MIT
+  license_family: MIT
+  run_exports: {}
+  size: 1345137
+  timestamp: 1794549141707
 - conda: https://conda.anaconda.org/conda-forge/linux-64/charset-normalizer-3.5.3-h1114479_0.conda
   noarch: python
   sha256: c8ecd41f15993ddc8a41612403f7df7506aa23993064beb29bcba9403eb853cf
@@ -1285,17 +1298,6 @@ packages:
   run_exports: {}
   size: 114813
   timestamp: 1797321351617
-- conda: https://prefix.dev/glatzel/linux-64/cargo-shear-1.14.1-hf804674_0.conda
-  sha256: 0183eeb200f5db864afa09f635ee588c5bf74fd980f749a96c65321044116042
-  md5: 576d23965f1c6e62eeee1efd0949b6ce
-  depends:
-  - __glibc >=2.28,<3.0.a0
-  - libgcc >=14
-  constrains:
-  - __glibc >=2.17
-  run_exports: {}
-  size: 1221233
-  timestamp: 1794545735418
 - conda: https://prefix.dev/glatzel/noarch/csharpier-1.4.3-h4616a5c_0.conda
   sha256: 192ff7f8d1bd98e8d72483ac8c66f8b938eed917b3fa7b59535151dfa9bbca31
   md5: 43a61d9afe6bf018d4c75442b00f78a5
