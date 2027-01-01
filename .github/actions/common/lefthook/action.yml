@@ -28,7 +28,7 @@ runs:
           elif [[ "${AUTHOR_ASSOC}" != "OWNER" && "${AUTHOR_ASSOC}" != "MEMBER" && "${AUTHOR_ASSOC}" != "COLLABORATOR" ]]; then
             echo "Comment author (${AUTHOR_ASSOC}) is not authorized to run lefthook."
             echo "run=false" >> "$GITHUB_OUTPUT"
-          elif [[ "${COMMENT_BODY}" != *lefthook* ]]; then
+          elif [[ "${COMMENT_BODY,,}" != *lefthook* ]]; then
             echo "Comment does not mention lefthook; skipping."
             echo "run=false" >> "$GITHUB_OUTPUT"
           else
