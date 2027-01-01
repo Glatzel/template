@@ -897,7 +897,6 @@ packages:
   constrains:
   - __glibc >=2.17
   license: MIT
-  license_family: MIT
   run_exports: {}
   size: 7872636
   timestamp: 1798593646822
