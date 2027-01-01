@@ -94,7 +94,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/ruamel.yaml.clib-0.2.15-py313hd42f317_6.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/tk-8.6.13-noxft_h1df4ec4_4.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/tombi-1.12.12-hf19af3b_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/typos-1.53.0-hf19af3b_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/typos-1.54.0-hf19af3b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/zstd-1.6.0-h5c3369b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/markdownlint-cli2-0.25.0-h24b164e_0.conda
@@ -900,18 +900,18 @@ packages:
   run_exports: {}
   size: 7897274
   timestamp: 1798793643034
-- conda: https://conda.anaconda.org/conda-forge/linux-64/typos-1.53.0-hf19af3b_0.conda
-  sha256: e3c32ae4bd187c31445c83a5eb17208b5fa2a024a90c9774d4702b582bc42d6a
-  md5: 3a20c66fa38c9f5dcfc0067402f77b04
+- conda: https://conda.anaconda.org/conda-forge/linux-64/typos-1.54.0-hf19af3b_0.conda
+  sha256: 013459bac79b39bd96776c42204eebdb2ac6caa055b178b0453910ef9bf77303
+  md5: e734ac4d8f7d66bf1b5fb9f3aa62e8df
   depends:
-  - libgcc >=15
   - __glibc >=2.17,<3.0.a0
+  - libgcc >=15
   constrains:
   - __glibc >=2.17
   license: MIT OR Apache-2.0
   run_exports: {}
-  size: 3431923
-  timestamp: 1796112969935
+  size: 3434233
+  timestamp: 1798814347325
 - conda: https://conda.anaconda.org/conda-forge/linux-64/zstd-1.5.7-hb78ec9c_7.conda
   sha256: 47d682b9f6d6ec9eb1a6e6c3e75ea6273e899e78fb7fc59f81d39745009fbc60
   md5: aa459086047c0e5e27023ab19f8cb86a

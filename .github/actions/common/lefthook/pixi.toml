@@ -23,7 +23,7 @@ nodejs = "==26.15.1"
 markdownlint-cli2 = "==0.25.0"
 pre-commit-hooks = "==6.0.0"
 tombi = "==1.12.12"
-typos = "==1.53.0"
+typos = "==1.54.0"
 
 [feature.clang.dependencies]
 clang-format = "==23.1.7"
