@@ -296,6 +296,7 @@ packages:
   - dotnet-runtime 11.0.1.*
   - dotnet-sdk 11.0.101.*
   license: MIT
+  license_family: MIT
   run_exports: {}
   size: 16341
   timestamp: 1798062140383
@@ -305,6 +306,7 @@ packages:
   depends:
   - dotnet-runtime 11.0.1.*
   license: MIT
+  license_family: MIT
   run_exports: {}
   size: 9370460
   timestamp: 1798062018017
@@ -317,6 +319,7 @@ packages:
   - libgcc >=15
   - libstdcxx >=15
   license: MIT
+  license_family: MIT
   run_exports: {}
   size: 29945562
   timestamp: 1798061999621
@@ -329,6 +332,7 @@ packages:
   - libgcc >=15
   - libstdcxx >=15
   license: MIT
+  license_family: MIT
   run_exports: {}
   size: 162751713
   timestamp: 1798062030454
@@ -893,6 +897,7 @@ packages:
   constrains:
   - __glibc >=2.17
   license: MIT
+  license_family: MIT
   run_exports: {}
   size: 7788457
   timestamp: 1798296756177
